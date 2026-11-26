@@ -47,6 +47,222 @@
         ]
       }
     </script>
+
+    <style>
+      .form-import-layout {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        align-items: stretch;
+        overflow: hidden;
+        background: #e2dcdc;
+        border-radius: 10px;
+        width: 100%;
+      }
+      .form-import-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 48px 56px;
+        background: #fff;
+        min-width: 0;
+      }
+      .form-import-copy > * {
+        width: 100%;
+        max-width: 483px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .form-import-copy > a {
+        width: max-content;
+        margin-left: 0;
+      }
+      .form-import-artwork {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        padding: 50px 32px;
+        background: #f6fffb;
+      }
+      .form-import-artwork::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0;
+        height: 52px;
+        background: linear-gradient(transparent, #f6fffb);
+        pointer-events: none;
+      }
+      .form-import-copy > p {
+        color: #7d7676;
+        font-size: 16px;
+        line-height: 28px;
+        margin-top: 20px;
+      }
+      .form-import-copy .form-import-eyebrow {
+        color: #007d47;
+        margin: 0 0 10px;
+      }
+      .form-import-copy > a {
+        display: inline-flex;
+        margin-top: 30px;
+        padding: 10px 24px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .form-import-preview {
+        min-width: 0;
+        width: 100%;
+        max-width: 503px;
+        padding: 28px 20px;
+        border: 1px solid #e2dcdc;
+        border-radius: 16px;
+        background: linear-gradient(180deg, #fff 0%, #f8f6f6 100%);
+        text-align: center;
+      }
+      .form-import-icon {
+        display: grid;
+        place-items: center;
+        width: 72px;
+        height: 72px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        background: #f6f2f2;
+      }
+      .form-import-preview h3 {
+        color: #111;
+        font-size: 22px;
+        line-height: 30px;
+        letter-spacing: -0.5px;
+      }
+      .form-import-description {
+        color: #7d7676;
+        font-size: 13px;
+        line-height: 23px;
+        margin: 12px auto 20px;
+        max-width: 380px;
+      }
+      .form-import-legend {
+        color: #7d7676;
+        font-size: 10px;
+        letter-spacing: 1.2px;
+        margin-bottom: 10px;
+      }
+      .form-import-providers {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .form-import-providers button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 14px 4px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: #f6f2f2;
+        color: #222;
+        font-size: 11px;
+        cursor: pointer;
+      }
+      .form-import-providers button[aria-pressed='true'] {
+        border-color: #00834b;
+        background: #f2f8f3;
+      }
+      .form-import-providers button:focus-visible,
+      .form-import-preview a:focus-visible {
+        outline: 2px solid #007d47;
+        outline-offset: 4px;
+      }
+      .form-import-url {
+        text-align: left;
+        border-top: 1px solid #e9e3e3;
+        margin-top: 20px;
+        padding-top: 22px;
+      }
+      .form-import-url h4 {
+        font-size: 16px;
+        color: #111;
+      }
+      .form-import-url p {
+        color: #7d7676;
+        font-size: 12px;
+        line-height: 20px;
+        margin: 8px 0 16px;
+      }
+      .form-import-url-row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .form-import-url-example {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        min-width: 0;
+        flex: 1;
+        border: 1px solid #e2dcdc;
+        border-radius: 8px;
+        padding: 12px;
+        color: #7d7676;
+        font-size: 12px;
+      }
+      .form-import-url-example span {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .form-import-url-row a {
+        flex-shrink: 0;
+        background: #00834b;
+        color: #fff;
+        padding: 13px 16px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      @media (max-width: 1023px) {
+        .form-import-layout {
+          grid-template-columns: 1fr;
+        }
+        .form-import-copy {
+          align-items: center;
+          padding: 36px 24px;
+          text-align: center;
+        }
+        .form-import-copy > a {
+          margin-left: auto;
+        }
+        .form-import-artwork {
+          padding: 40px 32px;
+        }
+      }
+      @media (max-width: 480px) {
+        .form-import-artwork {
+          padding: 30px 14px;
+        }
+        .form-import-preview {
+          padding: 24px 14px;
+        }
+        .form-import-providers {
+          gap: 5px;
+        }
+        .form-import-providers button {
+          font-size: 10px;
+          gap: 4px;
+        }
+        .form-import-url-row {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .form-import-url-row a {
+          text-align: center;
+        }
+      }
+    </style>
   </head>
 
   <body class="font-inter bg-[#E2DCDC] w-full flex flex-col gap-px">
@@ -393,7 +609,10 @@
                     the form builder.
                   </p>
 
-                  <div class="w-full max-w-[706px] mx-auto mt-10" id="ai-builder-root-landing"></div>
+                  <div
+                    class="w-full max-w-[706px] mx-auto mt-10"
+                    id="ai-builder-root-landing"
+                  ></div>
                 </div>
               </div>
             </div>
@@ -1182,6 +1401,180 @@
         <div class="max-md:w-4 md:col-span-1 bg-white max-2xl:rounded-l-10px"></div>
       </div>
 
+      <!-- Import Existing Forms -->
+      <section
+        aria-labelledby="form-import-heading"
+        class="bg-transparent flex md:grid grid-cols-14 gap-px w-full"
+      >
+        <div class="max-md:w-4 md:col-span-1 bg-white max-2xl:rounded-r-10px"></div>
+        <div class="w-full col-span-12 bg-Theme-bg 2xl:grid 2xl:grid-cols-15 gap-px">
+          <div class="col-span-2 bg-white rounded-r-10px max-2xl:hidden"></div>
+          <div
+            class="col-span-11 w-full rounded-10px"
+            x-data="{ provider: 'Typeform', examples: { 'Google Forms': 'https://docs.google.com/forms/d/e/formlink/viewform', 'Typeform': 'https://form.typeform.com/to/formlink', 'Paperform': 'https://yourform.paperform.co' } }"
+          >
+            <div class="form-import-layout">
+              <div class="form-import-copy">
+                <p class="form-import-eyebrow">Bring your forms to Kiwiform</p>
+                <h2 id="form-import-heading" class="heading-h2">
+                  Your existing forms.<br />A fresh start in Kiwiform.
+                </h2>
+                <p>
+                  Already have a form? Import it from Typeform, Google Forms, or Paperform and keep
+                  building in Kiwiform. Save time by bringing your existing form with you instead of
+                  rebuilding it from scratch.
+                </p>
+                <a href="https://app.kiwiform.com/" class="btn-kiwi-green">Import your form</a>
+              </div>
+              <div class="form-import-artwork">
+                <div class="form-import-preview" role="group" aria-label="Form import preview">
+                  <div class="form-import-icon" aria-hidden="true">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                      <rect
+                        x="4"
+                        y="14"
+                        width="26"
+                        height="6"
+                        rx="3"
+                        fill="#B8DD2F"
+                        stroke="#183C1A"
+                      />
+                      <rect x="4" y="24" width="36" height="6" rx="3" stroke="#183C1A" />
+                      <path
+                        d="M34 4h8v7h4l-8 8-8-8h4V4Z"
+                        fill="#fff"
+                        stroke="#183C1A"
+                        stroke-linejoin="round"
+                      />
+                      <rect x="15" y="35" width="20" height="10" rx="5" fill="#007D47" />
+                      <circle cx="21" cy="40" r="1" fill="white" />
+                      <circle cx="25" cy="40" r="1" fill="white" />
+                      <circle cx="29" cy="40" r="1" fill="white" />
+                    </svg>
+                  </div>
+                  <h3>Import an Existing Form</h3>
+                  <p class="form-import-description">
+                    Select a form builder to import your existing form into Kiwiform. Save time by
+                    importing instead of rebuilding.
+                  </p>
+                  <p class="form-import-legend">IMPORT FROM</p>
+                  <div
+                    class="form-import-providers"
+                    role="group"
+                    aria-label="Select a form builder"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed="false"
+                      :aria-pressed="provider === 'Google Forms'"
+                      @click="provider = 'Google Forms'"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        width="15"
+                        height="18"
+                        viewBox="0 0 15 18"
+                        fill="none"
+                      >
+                        <path d="M2 0h8l4 4v14H2V0Z" fill="#7248B9" />
+                        <path d="M10 0v4h4" fill="#B69ADD" />
+                        <path d="M5 8h6M5 11h6M5 14h6" stroke="white" />
+                      </svg>
+                      Google Forms
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed="true"
+                      :aria-pressed="provider === 'Typeform'"
+                      @click="provider = 'Typeform'"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        width="20"
+                        height="16"
+                        viewBox="0 0 20 16"
+                        fill="currentColor"
+                      >
+                        <rect x="1" y="2" width="4" height="12" rx="2" />
+                        <rect x="7" y="2" width="12" height="12" rx="4" />
+                      </svg>
+                      Typeform
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed="false"
+                      :aria-pressed="provider === 'Paperform'"
+                      @click="provider = 'Paperform'"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                      >
+                        <path d="m6 1 8 0 5 5v8l-5 5H6l-5-5V6L6 1Z" />
+                        <path d="m10 1 9 9-9 9-9-9 9-9ZM6 1v18M14 1v18M1 6h18M1 14h18" />
+                      </svg>
+                      Paperform
+                    </button>
+                  </div>
+                  <div class="form-import-url" aria-live="polite">
+                    <h4><span x-text="provider">Typeform</span> Form URL</h4>
+                    <p>Your form must be publicly accessible without signing in.</p>
+                    <div class="form-import-url-row">
+                      <div class="form-import-url-example">
+                        <svg
+                          aria-hidden="true"
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#183C1A"
+                          stroke-width="1.6"
+                          style="flex-shrink: 0"
+                        >
+                          <path
+                            d="m10 13 4-4M8 16l-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0M12 8l1-1a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0"
+                            transform="translate(2 0)"
+                          />
+                        </svg>
+                        <span x-text="examples[provider]"
+                          >https://form.typeform.com/to/formlink</span
+                        >
+                      </div>
+                      <a
+                        href="https://app.kiwiform.com/"
+                        aria-label="Open Kiwiform to import your form"
+                        >Import Form</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-span-2 bg-white rounded-l-10px max-2xl:hidden"></div>
+        </div>
+        <div class="max-md:w-4 md:col-span-1 bg-white max-2xl:rounded-l-10px"></div>
+      </section>
+
+      <!-- Blank line  -->
+      <div class="bg-transparent flex md:grid grid-cols-14 gap-px w-full h-[50px]">
+        <div class="max-md:w-4 md:col-span-1 bg-white max-2xl:rounded-r-10px"></div>
+        <!-- main-container  -->
+        <div class="w-full col-span-12 bg-Theme-bg 2xl:grid 2xl:grid-cols-15 gap-px">
+          <div class="col-span-2 bg-white rounded-r-10px max-2xl:hidden"></div>
+          <!-- place content here -->
+          <div
+            class="col-span-11 bg-Theme-bg rounded-10px w-full flex items-center justify-center flex-col gap-px h-full bg-white"
+          ></div>
+          <div class="col-span-2 bg-white rounded-l-10px max-2xl:hidden"></div>
+        </div>
+        <div class="max-md:w-4 md:col-span-1 bg-white max-2xl:rounded-l-10px"></div>
+      </div>
+
       <!-- Form Logic & Flow -->
       <section class="bg-transparent flex md:grid grid-cols-14 gap-px w-full">
         <div class="max-md:w-4 md:col-span-1 bg-white max-2xl:rounded-r-10px"></div>
@@ -1313,7 +1706,7 @@
         <div class="max-md:w-4 md:col-span-1 bg-white max-2xl:rounded-l-10px"></div>
       </div>
 
-       <!-- User Stories -->
+      <!-- User Stories -->
       <section class="bg-transparent flex md:grid grid-cols-14 gap-px w-full overflow-hidden">
         <div class="max-md:w-4 md:col-span-1 bg-[#F6F6F6] max-2xl:rounded-r-10px"></div>
         <!-- main-container  -->

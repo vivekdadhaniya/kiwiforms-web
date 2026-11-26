@@ -11,6 +11,159 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <style>
+      .paperform-import {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        overflow: hidden;
+        border-radius: 10px;
+        background: #e2dcdc;
+      }
+      .paperform-import-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 48px 56px;
+        background: white;
+      }
+      .paperform-import-copy > p {
+        color: #7d7676;
+        font-size: 16px;
+        line-height: 28px;
+        margin-top: 20px;
+      }
+      .paperform-import-copy .paperform-import-eyebrow {
+        color: #007d47;
+        margin: 0 0 10px;
+      }
+      .paperform-import-art {
+        padding: 48px 32px;
+        background: #f6fffb;
+        display: flex;
+        align-items: center;
+      }
+      .paperform-import-card {
+        width: 100%;
+        padding: 28px 24px;
+        border: 1px solid #e2dcdc;
+        border-radius: 16px;
+        background: linear-gradient(#fff, #f8f6f6);
+      }
+      .paperform-import-brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 24px;
+        color: #183c1a;
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .paperform-import-card h3 {
+        font-size: 22px;
+        line-height: 30px;
+        text-align: center;
+        margin-bottom: 24px;
+      }
+      .paperform-import-card label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+      .paperform-import-card input {
+        width: 100%;
+        min-width: 0;
+        padding: 13px 14px;
+        border: 1px solid #e2dcdc;
+        border-radius: 8px;
+        background: #fff;
+        font: inherit;
+        font-size: 14px;
+        transition:
+          border-color 180ms ease,
+          box-shadow 180ms ease;
+      }
+      .paperform-import-card input:hover {
+        border-color: #a9a1a1;
+      }
+      .paperform-import-card input:focus {
+        border-color: #007d47;
+        box-shadow: 0 0 0 3px rgb(0 125 71 / 12%);
+        outline: none;
+      }
+      .paperform-import-card input[aria-invalid='true'] {
+        border-color: #b42318;
+      }
+      .paperform-import-card input[aria-invalid='true']:focus {
+        box-shadow: 0 0 0 3px rgb(180 35 24 / 12%);
+      }
+      .paperform-import-card button:disabled {
+        cursor: wait;
+        opacity: 0.7;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .paperform-import-card input {
+          transition: none;
+        }
+      }
+      .paperform-import-card button:focus-visible,
+      .paperform-import-card a:focus-visible {
+        outline: 2px solid #007d47;
+        outline-offset: 3px;
+      }
+      .paperform-import-help {
+        color: #7d7676;
+        font-size: 12px;
+        line-height: 20px;
+        margin: 8px 0 18px;
+      }
+      .paperform-import-card button,
+      .paperform-import-card a {
+        display: block;
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        text-align: center;
+        cursor: pointer;
+      }
+      .paperform-import-primary {
+        background: #007d47;
+        color: white;
+      }
+
+      .paperform-import-error {
+        color: #b42318;
+        font-size: 13px;
+        line-height: 20px;
+        margin-bottom: 16px;
+      }
+
+      @media (max-width: 1023px) {
+        .paperform-import {
+          grid-template-columns: 1fr;
+        }
+        .paperform-import-copy {
+          text-align: center;
+          padding: 36px 24px;
+        }
+        .paperform-import-card {
+          max-width: 520px;
+          margin: auto;
+        }
+      }
+      @media (max-width: 480px) {
+        .paperform-import-art {
+          padding: 28px 14px;
+        }
+        .paperform-import-card {
+          padding: 24px 16px;
+        }
+      }
+    </style>
   </head>
 
   <body
@@ -71,6 +224,116 @@
           <div class="col-span-2 bg-[#F6F6F6] rounded-l-10px max-2xl:hidden"></div>
         </div>
         <div class="max-md:w-4 md:col-span-1 bg-[#F6F6F6] max-2xl:rounded-l-10px"></div>
+      </section>
+
+      <!-- Blank line  -->
+      <div class="bg-transparent flex md:grid grid-cols-14 gap-px w-full h-[50px]">
+        <div class="max-md:w-4 md:col-span-1 bg-white max-2xl:rounded-r-10px"></div>
+        <!-- main-container  -->
+        <div class="w-full col-span-12 bg-Theme-bg 2xl:grid 2xl:grid-cols-15 gap-px">
+          <div class="col-span-2 bg-white rounded-r-10px max-2xl:hidden"></div>
+          <!-- place content here -->
+          <div
+            class="col-span-11 bg-Theme-bg rounded-10px w-full flex items-center justify-center flex-col gap-px h-full bg-white"
+          ></div>
+          <div class="col-span-2 bg-white rounded-l-10px max-2xl:hidden"></div>
+        </div>
+        <div class="max-md:w-4 md:col-span-1 bg-white max-2xl:rounded-l-10px"></div>
+      </div>
+
+      <!-- Import from Paperform -->
+      <section
+        aria-labelledby="paperform-import-title"
+        class="flex md:grid grid-cols-14 gap-px w-full"
+      >
+        <div class="max-md:w-4 md:col-span-1 bg-white max-2xl:rounded-r-10px"></div>
+        <div class="w-full md:col-span-12 bg-Theme-bg 2xl:grid 2xl:grid-cols-15 gap-px">
+          <div class="col-span-2 bg-white rounded-r-10px max-2xl:hidden"></div>
+          <div class="col-span-11 paperform-import" x-data="paperformImport()">
+            <div class="paperform-import-copy">
+              <p class="paperform-import-eyebrow">Already using Paperform?</p>
+              <h2 id="paperform-import-title" class="heading-h2">
+                Bring your Paperform.<br />Keep building in Kiwiform.
+              </h2>
+              <p>
+                Give your existing form a fresh start. Import your Paperform into Kiwiform using its
+                public link, then review, customize, and publish it from the builder.
+              </p>
+              <p>Paste your public Paperform link and press Enter to continue in Kiwiform.</p>
+            </div>
+            <div class="paperform-import-art">
+              <!-- Backend handoff contract: GET app root with import=paperform and url.
+                   Backend owns authentication, post-login redirect, and form creation. -->
+              <form
+                class="paperform-import-card"
+                x-ref="importForm"
+                action="https://app.kiwiform.com/"
+                method="get"
+                @submit.prevent="prepare()"
+                :aria-busy="submitting"
+                novalidate
+              >
+                <input type="hidden" name="import" value="paperform" />
+                <div class="paperform-import-brand" aria-hidden="true">
+                  <svg
+                    aria-hidden="true"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="#191919"
+                  >
+                    <path d="M6 1h8l5 5v8l-5 5H6l-5-5V6l5-5Z" />
+                    <path d="m10 1 9 9-9 9-9-9 9-9ZM6 1v18M14 1v18M1 6h18M1 14h18" />
+                  </svg>
+                  <span>Paperform</span><span>&rarr;</span
+                  ><span style="color: #007d47">Kiwiform</span>
+                </div>
+                <h3>Import your Paperform</h3>
+                <label for="paperform-import-url">Public Paperform URL</label>
+                <input
+                  id="paperform-import-url"
+                  name="url"
+                  type="url"
+                  inputmode="url"
+                  autocomplete="url"
+                  spellcheck="false"
+                  required
+                  :readonly="submitting"
+                  placeholder="https://yourform.paperform.co/"
+                  x-model="url"
+                  @input="reset()"
+                  :aria-invalid="error ? 'true' : 'false'"
+                  aria-describedby="paperform-import-help paperform-import-error"
+                />
+                <p id="paperform-import-help" class="paperform-import-help">
+                  Use your original yourform.paperform.co link, accessible without signing in.
+                </p>
+                <p
+                  id="paperform-import-error"
+                  class="paperform-import-error"
+                  x-text="error"
+                  role="alert"
+                ></p>
+                <button
+                  type="submit"
+                  class="paperform-import-primary"
+                  :disabled="submitting"
+                  x-text="submitting ? 'Opening Kiwiform...' : 'Import Form'"
+                >
+                  Import Form
+                </button>
+                <noscript
+                  ><p class="paperform-import-help">
+                    Submitting opens Kiwiform to continue your import.
+                  </p></noscript
+                >
+              </form>
+            </div>
+          </div>
+          <div class="col-span-2 bg-white rounded-l-10px max-2xl:hidden"></div>
+        </div>
+        <div class="max-md:w-4 md:col-span-1 bg-white max-2xl:rounded-l-10px"></div>
       </section>
 
       <!-- Blank line  -->
@@ -866,5 +1129,45 @@
         <div class="max-md:w-4 md:col-span-1 bg-white max-2xl:rounded-l-10px"></div>
       </div>
     </div>
+    <script>
+      function paperformImport() {
+        return {
+          url: '',
+          error: '',
+          submitting: false,
+          reset() {
+            this.error = ''
+          },
+          prepare() {
+            if (this.submitting) return
+            this.reset()
+            try {
+              const parsed = new URL(this.url.trim())
+              if (
+                parsed.protocol !== 'https:' ||
+                parsed.username ||
+                parsed.password ||
+                parsed.port ||
+                !(
+                  parsed.hostname.toLowerCase().endsWith('.paperform.co') && parsed.pathname === '/'
+                )
+              ) {
+                throw new Error('Invalid Paperform link')
+              }
+              this.url = parsed.href
+            } catch {
+              this.error = 'Enter a public Paperform link, such as https://yourform.paperform.co/.'
+              this.$nextTick(() => document.getElementById('paperform-import-url').focus())
+              return
+            }
+            this.submitting = true
+            // Submit in the current tab. The app backend handles the session,
+            // login/signup continuation, and creation of the imported form.
+            // Wait for x-model to synchronize the normalized URL before submitting.
+            this.$nextTick(() => this.$refs.importForm.submit())
+          }
+        }
+      }
+    </script>
   </body>
 </html>

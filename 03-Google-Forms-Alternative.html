@@ -11,6 +11,159 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <style>
+      .google-forms-import {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        overflow: hidden;
+        border-radius: 10px;
+        background: #e2dcdc;
+      }
+      .google-forms-import-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 48px 56px;
+        background: white;
+      }
+      .google-forms-import-copy > p {
+        color: #7d7676;
+        font-size: 16px;
+        line-height: 28px;
+        margin-top: 20px;
+      }
+      .google-forms-import-copy .google-forms-import-eyebrow {
+        color: #007d47;
+        margin: 0 0 10px;
+      }
+      .google-forms-import-art {
+        padding: 48px 32px;
+        background: #f6fffb;
+        display: flex;
+        align-items: center;
+      }
+      .google-forms-import-card {
+        width: 100%;
+        padding: 28px 24px;
+        border: 1px solid #e2dcdc;
+        border-radius: 16px;
+        background: linear-gradient(#fff, #f8f6f6);
+      }
+      .google-forms-import-brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 24px;
+        color: #183c1a;
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .google-forms-import-card h3 {
+        font-size: 22px;
+        line-height: 30px;
+        text-align: center;
+        margin-bottom: 24px;
+      }
+      .google-forms-import-card label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+      .google-forms-import-card input {
+        width: 100%;
+        min-width: 0;
+        padding: 13px 14px;
+        border: 1px solid #e2dcdc;
+        border-radius: 8px;
+        background: #fff;
+        font: inherit;
+        font-size: 14px;
+        transition:
+          border-color 180ms ease,
+          box-shadow 180ms ease;
+      }
+      .google-forms-import-card input:hover {
+        border-color: #a9a1a1;
+      }
+      .google-forms-import-card input:focus {
+        border-color: #007d47;
+        box-shadow: 0 0 0 3px rgb(0 125 71 / 12%);
+        outline: none;
+      }
+      .google-forms-import-card input[aria-invalid='true'] {
+        border-color: #b42318;
+      }
+      .google-forms-import-card input[aria-invalid='true']:focus {
+        box-shadow: 0 0 0 3px rgb(180 35 24 / 12%);
+      }
+      .google-forms-import-card button:disabled {
+        cursor: wait;
+        opacity: 0.7;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .google-forms-import-card input {
+          transition: none;
+        }
+      }
+      .google-forms-import-card button:focus-visible,
+      .google-forms-import-card a:focus-visible {
+        outline: 2px solid #007d47;
+        outline-offset: 3px;
+      }
+      .google-forms-import-help {
+        color: #7d7676;
+        font-size: 12px;
+        line-height: 20px;
+        margin: 8px 0 18px;
+      }
+      .google-forms-import-card button,
+      .google-forms-import-card a {
+        display: block;
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        text-align: center;
+        cursor: pointer;
+      }
+      .google-forms-import-primary {
+        background: #007d47;
+        color: white;
+      }
+
+      .google-forms-import-error {
+        color: #b42318;
+        font-size: 13px;
+        line-height: 20px;
+        margin-bottom: 16px;
+      }
+
+      @media (max-width: 1023px) {
+        .google-forms-import {
+          grid-template-columns: 1fr;
+        }
+        .google-forms-import-copy {
+          text-align: center;
+          padding: 36px 24px;
+        }
+        .google-forms-import-card {
+          max-width: 520px;
+          margin: auto;
+        }
+      }
+      @media (max-width: 480px) {
+        .google-forms-import-art {
+          padding: 28px 14px;
+        }
+        .google-forms-import-card {
+          padding: 24px 16px;
+        }
+      }
+    </style>
   </head>
 
   <body
@@ -73,6 +226,111 @@
           <div class="col-span-2 bg-[#F6F6F6] rounded-l-10px max-2xl:hidden"></div>
         </div>
         <div class="max-md:w-4 md:col-span-1 bg-[#F6F6F6] max-2xl:rounded-l-10px"></div>
+      </section>
+
+      <!-- Blank line  -->
+      <div class="bg-transparent flex md:grid grid-cols-14 gap-px w-full h-[50px]">
+        <div class="max-md:w-4 md:col-span-1 bg-white max-2xl:rounded-r-10px"></div>
+        <!-- main-container  -->
+        <div class="w-full col-span-12 bg-Theme-bg 2xl:grid 2xl:grid-cols-15 gap-px">
+          <div class="col-span-2 bg-white rounded-r-10px max-2xl:hidden"></div>
+          <!-- place content here -->
+          <div
+            class="col-span-11 bg-Theme-bg rounded-10px w-full flex items-center justify-center flex-col gap-px h-full bg-white"
+          ></div>
+          <div class="col-span-2 bg-white rounded-l-10px max-2xl:hidden"></div>
+        </div>
+        <div class="max-md:w-4 md:col-span-1 bg-white max-2xl:rounded-l-10px"></div>
+      </div>
+
+      <!-- Import from Google Forms -->
+      <section
+        aria-labelledby="google-forms-import-title"
+        class="flex md:grid grid-cols-14 gap-px w-full"
+      >
+        <div class="max-md:w-4 md:col-span-1 bg-white max-2xl:rounded-r-10px"></div>
+        <div class="w-full md:col-span-12 bg-Theme-bg 2xl:grid 2xl:grid-cols-15 gap-px">
+          <div class="col-span-2 bg-white rounded-r-10px max-2xl:hidden"></div>
+          <div class="col-span-11 google-forms-import" x-data="googleFormsImport()">
+            <div class="google-forms-import-copy">
+              <p class="google-forms-import-eyebrow">Already using Google Forms?</p>
+              <h2 id="google-forms-import-title" class="heading-h2">
+                Bring your Google Forms.<br />Keep building in Kiwiform.
+              </h2>
+              <p>
+                Give your existing form a fresh start. Import your Google Forms into Kiwiform using
+                its public link, then review, customize, and publish it from the builder.
+              </p>
+              <p>Paste your public Google Forms link and press Enter to continue in Kiwiform.</p>
+            </div>
+            <div class="google-forms-import-art">
+              <!-- Backend handoff contract: GET app root with import=google-forms and url.
+                   Backend owns authentication, post-login redirect, and form creation. -->
+              <form
+                class="google-forms-import-card"
+                x-ref="importForm"
+                action="https://app.kiwiform.com/"
+                method="get"
+                @submit.prevent="prepare()"
+                :aria-busy="submitting"
+                novalidate
+              >
+                <input type="hidden" name="import" value="google-forms" />
+                <div class="google-forms-import-brand" aria-hidden="true">
+                  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 1h9l5 5v17H5V1Z" fill="#7248B9" />
+                    <path d="M14 1v5h5" fill="#B69ADD" />
+                    <path d="M9 11h6M9 15h6M9 19h6" stroke="white" stroke-linecap="round" />
+                  </svg>
+                  <span>Google Forms</span><span>&rarr;</span
+                  ><span style="color: #007d47">Kiwiform</span>
+                </div>
+                <h3>Import your Google Forms</h3>
+                <label for="google-forms-import-url">Public Google Forms URL</label>
+                <input
+                  id="google-forms-import-url"
+                  name="url"
+                  type="url"
+                  inputmode="url"
+                  autocomplete="url"
+                  spellcheck="false"
+                  required
+                  :readonly="submitting"
+                  placeholder="https://docs.google.com/forms/d/e/your-form-id/viewform"
+                  x-model="url"
+                  @input="reset()"
+                  :aria-invalid="error ? 'true' : 'false'"
+                  aria-describedby="google-forms-import-help google-forms-import-error"
+                />
+                <p id="google-forms-import-help" class="google-forms-import-help">
+                  Use a public docs.google.com/forms link or forms.gle share link, accessible
+                  without signing in.
+                </p>
+                <p
+                  id="google-forms-import-error"
+                  class="google-forms-import-error"
+                  x-text="error"
+                  role="alert"
+                ></p>
+                <button
+                  type="submit"
+                  class="google-forms-import-primary"
+                  :disabled="submitting"
+                  x-text="submitting ? 'Opening Kiwiform...' : 'Import Form'"
+                >
+                  Import Form
+                </button>
+                <noscript
+                  ><p class="google-forms-import-help">
+                    Submitting opens Kiwiform to continue your import.
+                  </p></noscript
+                >
+              </form>
+            </div>
+          </div>
+          <div class="col-span-2 bg-white rounded-l-10px max-2xl:hidden"></div>
+        </div>
+        <div class="max-md:w-4 md:col-span-1 bg-white max-2xl:rounded-l-10px"></div>
       </section>
 
       <!-- Blank line  -->
@@ -891,5 +1149,51 @@
         <div class="max-md:w-4 md:col-span-1 bg-white max-2xl:rounded-l-10px"></div>
       </div>
     </div>
+    <script>
+      function googleFormsImport() {
+        return {
+          url: '',
+          error: '',
+          submitting: false,
+          reset() {
+            this.error = ''
+          },
+          prepare() {
+            if (this.submitting) return
+            this.reset()
+            try {
+              const parsed = new URL(this.url.trim())
+              if (
+                parsed.protocol !== 'https:' ||
+                parsed.username ||
+                parsed.password ||
+                parsed.port ||
+                !(
+                  (parsed.hostname.toLowerCase() === 'docs.google.com' &&
+                    /^\/forms\/(?:u\/\d+\/)?d\/(?:e\/)?[a-zA-Z0-9_-]+\/viewform\/?$/.test(
+                      parsed.pathname
+                    )) ||
+                  (parsed.hostname.toLowerCase() === 'forms.gle' &&
+                    /^\/[a-zA-Z0-9_-]+\/?$/.test(parsed.pathname))
+                )
+              ) {
+                throw new Error('Invalid Google Forms link')
+              }
+              this.url = parsed.href
+            } catch {
+              this.error =
+                'Enter a public Google Forms link, such as https://docs.google.com/forms/d/e/your-form-id/viewform.'
+              this.$nextTick(() => document.getElementById('google-forms-import-url').focus())
+              return
+            }
+            this.submitting = true
+            // Submit in the current tab. The app backend handles the session,
+            // login/signup continuation, and creation of the imported form.
+            // Wait for x-model to synchronize the normalized URL before submitting.
+            this.$nextTick(() => this.$refs.importForm.submit())
+          }
+        }
+      }
+    </script>
   </body>
 </html>
