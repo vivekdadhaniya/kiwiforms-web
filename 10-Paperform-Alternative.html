@@ -262,8 +262,8 @@
               <p>Paste your public Paperform link and press Enter to continue in Kiwiform.</p>
             </div>
             <div class="paperform-import-art">
-              <!-- Backend handoff contract: GET app root with import=paperform and url.
-                   Backend owns authentication, post-login redirect, and form creation. -->
+              <!-- App import handoff: GET https://app.kiwiform.com/?import_paperform=FORM_URL.
+                   Native form submission URL-encodes the full source URL. -->
               <form
                 class="paperform-import-card"
                 x-ref="importForm"
@@ -273,7 +273,6 @@
                 :aria-busy="submitting"
                 novalidate
               >
-                <input type="hidden" name="import" value="paperform" />
                 <div class="paperform-import-brand" aria-hidden="true">
                   <svg
                     aria-hidden="true"
@@ -293,7 +292,7 @@
                 <label for="paperform-import-url">Public Paperform URL</label>
                 <input
                   id="paperform-import-url"
-                  name="url"
+                  name="import_paperform"
                   type="url"
                   inputmode="url"
                   autocomplete="url"
@@ -1161,8 +1160,8 @@
               return
             }
             this.submitting = true
-            // Submit in the current tab. The app backend handles the session,
-            // login/signup continuation, and creation of the imported form.
+            // Send the platform-specific import parameter to the app in the current tab.
+            // The app consumes the URL to continue authentication and create the form.
             // Wait for x-model to synchronize the normalized URL before submitting.
             this.$nextTick(() => this.$refs.importForm.submit())
           }

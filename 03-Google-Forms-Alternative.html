@@ -264,8 +264,8 @@
               <p>Paste your public Google Forms link and press Enter to continue in Kiwiform.</p>
             </div>
             <div class="google-forms-import-art">
-              <!-- Backend handoff contract: GET app root with import=google-forms and url.
-                   Backend owns authentication, post-login redirect, and form creation. -->
+              <!-- App import handoff: GET https://app.kiwiform.com/?import_googleforms=FORM_URL.
+                   Native form submission URL-encodes the full source URL. -->
               <form
                 class="google-forms-import-card"
                 x-ref="importForm"
@@ -275,7 +275,6 @@
                 :aria-busy="submitting"
                 novalidate
               >
-                <input type="hidden" name="import" value="google-forms" />
                 <div class="google-forms-import-brand" aria-hidden="true">
                   <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path d="M5 1h9l5 5v17H5V1Z" fill="#7248B9" />
@@ -289,7 +288,7 @@
                 <label for="google-forms-import-url">Public Google Forms URL</label>
                 <input
                   id="google-forms-import-url"
-                  name="url"
+                  name="import_googleforms"
                   type="url"
                   inputmode="url"
                   autocomplete="url"
@@ -1187,8 +1186,8 @@
               return
             }
             this.submitting = true
-            // Submit in the current tab. The app backend handles the session,
-            // login/signup continuation, and creation of the imported form.
+            // Send the platform-specific import parameter to the app in the current tab.
+            // The app consumes the URL to continue authentication and create the form.
             // Wait for x-model to synchronize the normalized URL before submitting.
             this.$nextTick(() => this.$refs.importForm.submit())
           }

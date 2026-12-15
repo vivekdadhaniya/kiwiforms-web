@@ -297,8 +297,8 @@
               <p>Paste your public Typeform link and press Enter to continue in Kiwiform.</p>
             </div>
             <div class="typeform-import-art">
-              <!-- Backend handoff contract: GET app root with import=typeform and url.
-                   Backend owns authentication, post-login redirect, and form creation. -->
+              <!-- App import handoff: GET https://app.kiwiform.com/?import_typeform=FORM_URL.
+                   Native form submission URL-encodes the full source URL. -->
               <form
                 class="typeform-import-card"
                 x-ref="importForm"
@@ -308,7 +308,6 @@
                 :aria-busy="submitting"
                 novalidate
               >
-                <input type="hidden" name="import" value="typeform" />
                 <div class="typeform-import-brand" aria-hidden="true">
                   <svg width="24" height="20" viewBox="0 0 24 20" fill="#191919">
                     <rect x="1" y="3" width="5" height="14" rx="2.5" />
@@ -321,7 +320,7 @@
                 <label for="typeform-import-url">Public Typeform URL</label>
                 <input
                   id="typeform-import-url"
-                  name="url"
+                  name="import_typeform"
                   type="url"
                   inputmode="url"
                   autocomplete="url"
@@ -4050,8 +4049,8 @@
               return
             }
             this.submitting = true
-            // Submit in the current tab. The app backend handles the session,
-            // login/signup continuation, and creation of the imported form.
+            // Send the platform-specific import parameter to the app in the current tab.
+            // The app consumes the URL to continue authentication and create the form.
             // Wait for x-model to synchronize the normalized URL before submitting.
             this.$nextTick(() => this.$refs.importForm.submit())
           }
